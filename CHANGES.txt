@@ -18,6 +18,8 @@ Bugfixes
 * Setuptools is not required anymore at runtime (PR #3850)
 * Fix backslashes appearing in URLs on Windows if ``TAG_PATH`` contains ``/``
 * Replace deprecated XSLT with CSS for feed stylesheets (Issue #3910)
+* Fix ``nikola init --demo`` failing with a permission error when Nikola is
+  installed read-only, for example in the Nix store (Issue #3606)
 
 Other
 -----

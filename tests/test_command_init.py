@@ -1,3 +1,5 @@
+import os
+import stat
 from unittest import mock
 
 import pytest
@@ -70,6 +72,28 @@ def test_command_init_with_empty_dir(
     assert create_configuration.called
     assert not copy_sample_site.called
     assert create_empty_site.called
+
+
+def test_copy_sample_site_is_writable_when_source_is_read_only(tmp_path):
+    """The sample site may be installed read-only (for example in the Nix store)."""
+    src = tmp_path / "src"
+    (src / "sub").mkdir(parents=True)
+    (src / "sub" / "file.txt").write_text("content")
+    (src / "sub" / "file.txt").chmod(0o444)
+    (src / "sub").chmod(0o555)
+    src.chmod(0o555)
+    target = tmp_path / "target"
+
+    try:
+        with mock.patch("nikola.plugins.command.init.pkg_resources_path", return_value=str(src)):
+            CommandInit.copy_sample_site(str(target))
+
+        for path in (target, target / "sub", target / "sub" / "file.txt"):
+            assert os.stat(path).st_mode & stat.S_IWUSR, path
+    finally:
+        src.chmod(0o755)
+        (src / "sub").chmod(0o755)
+        (src / "sub" / "file.txt").chmod(0o644)
 
 
 def test_configure_translations_without_additional_languages():
