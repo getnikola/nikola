@@ -20,6 +20,9 @@ Bugfixes
 * Replace deprecated XSLT with CSS for feed stylesheets (Issue #3910)
 * Fix ``nikola init --demo`` failing with a permission error when Nikola is
   installed read-only, for example in the Nix store (Issue #3606)
+* Fix links to an anchor on the index of the current directory (such as
+  ``/#anchor`` in ``NAVIGATION_LINKS``) pointing to the current page
+  instead (Issue #3646)
 
 Other
 -----
