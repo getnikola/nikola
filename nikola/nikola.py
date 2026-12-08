@@ -1648,8 +1648,13 @@ class Nikola:
         # Now i is the longest common prefix
         result = '/'.join(['..'] * (len(src_elems) - i - 1) + dst_elems[i:])
 
-        if not result and not parsed_dst.fragment:
-            result = "."
+        # An empty result means dst is the directory src is in. A bare
+        # fragment or query would then point to src itself, so link to the
+        # directory instead, unless src is that directory's index page.
+        if not result:
+            src_file = src_elems[-1] if src_elems else ''
+            if not parsed_dst.fragment or src_file not in ('', self.config['INDEX_FILE']):
+                result = "."
 
         # Don't forget the query part of the link
         if parsed_dst.query:
