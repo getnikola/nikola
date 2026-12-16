@@ -31,6 +31,7 @@ import io
 import json
 import os
 import shutil
+import stat
 import textwrap
 import unidecode
 from urllib.parse import urlsplit, urlunsplit
@@ -274,6 +275,12 @@ class CommandInit(Command):
         """Copy sample site data to target directory."""
         src = pkg_resources_path('nikola', os.path.join('data', 'samplesite'))
         shutil.copytree(src, target)
+        # copytree preserves permissions, so a read-only source (for example
+        # the Nix store) would give us a read-only site we cannot write conf.py to.
+        for root, dirs, files in os.walk(target):
+            for name in [''] + dirs + files:
+                path = os.path.join(root, name)
+                os.chmod(path, os.stat(path).st_mode | stat.S_IWUSR)
 
     @staticmethod
     def create_configuration(target):
