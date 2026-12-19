@@ -285,8 +285,11 @@ These are the templates that come with the included themes:
       + ``title``: The title of the image.
       + ``size``: A dict containing ``w`` and ``h``, the real size of the thumbnail.
 
-    * ``photo_array_json``: a JSON dump of photo_array, used by the
-      ``justified-layout`` script
+    * ``photo_array_json``: a JSON dump of photo_array, with ``<``, ``>``
+      and ``&`` escaped so it can be placed inside a ``<script>`` element.
+      The base theme puts it in a ``<script id="gallery-data"
+      type="application/json">`` data block, which ``gallery-init.js`` reads
+      to lay out the gallery with the ``justified-layout`` script.
 
 ``list.tmpl``
     Template used to display generic lists of links, which it gets in ``items``,
