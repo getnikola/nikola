@@ -53,6 +53,19 @@ except ImportError:
 _image_size_cache = {}
 
 
+def json_for_html(data):
+    """Dump data as JSON that can be placed inside a <script> element.
+
+    ``<``, ``>`` and ``&`` are written as JSON Unicode escapes, so a value
+    such as ``</script>`` in a photo title cannot end the element early.
+    The result is still valid JSON and parses to the same data.
+    """
+    return (json.dumps(data, sort_keys=True)
+            .replace('<', '\\u003c')
+            .replace('>', '\\u003e')
+            .replace('&', '\\u0026'))
+
+
 class Galleries(Task, ImageProcessor):
     """Render image galleries."""
 
@@ -713,7 +726,7 @@ class Galleries(Task, ImageProcessor):
                 photo_array.append(photo_info[entry])
 
         context['photo_array'] = photo_array
-        context['photo_array_json'] = json.dumps(photo_array, sort_keys=True)
+        context['photo_array_json'] = json_for_html(photo_array)
 
         self.site.render_template(template_name, output_name, context)
 
