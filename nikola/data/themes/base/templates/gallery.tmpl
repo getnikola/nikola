@@ -80,12 +80,8 @@ ${parent.extra_head()}
 </%block>
 
 <%block name="extra_js">
+<script id="gallery-data" type="application/json" data-thumbnail-size="${thumbnail_size}">${photo_array_json}</script>
 <script src="/assets/js/justified-layout.min.js"></script>
 <script src="/assets/js/gallery.min.js"></script>
-<script>
-var jsonContent = ${photo_array_json};
-var thumbnailSize = ${thumbnail_size};
-renderGallery(jsonContent, thumbnailSize);
-window.addEventListener('resize', function(){renderGallery(jsonContent, thumbnailSize)});
-</script>
+<script src="/assets/js/gallery-init.js"></script>
 </%block>
