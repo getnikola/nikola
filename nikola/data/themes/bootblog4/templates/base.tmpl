@@ -92,11 +92,7 @@ ${base.late_load_js()}
         <!-- end fancy dates -->
     %endif
     <%block name="extra_js"></%block>
-    <script>
-    baguetteBox.run('div#content', {
-        ignoreClass: 'islink',
-        captions: function(element){var i=element.getElementsByTagName('img')[0];return i===undefined?'':i.alt;}});
-    </script>
+    <script src="/assets/js/lightbox.js"></script>
 ${body_end}
 ${template_hooks['body_end']()}
 </body>
