@@ -63,6 +63,14 @@ article.post-micro {
     display: inline-block;
 }
 
+#gallery_container {
+    position: relative;
+}
+
+#gallery_container .image-block {
+    position: absolute;
+}
+
 .tags {
     padding-left: 0;
     margin-left: -5px;

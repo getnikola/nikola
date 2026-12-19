@@ -285,6 +285,14 @@ img {
 	margin-right: 0;
 }
 
+#gallery_container {
+	position: relative;
+}
+
+#gallery_container .image-block {
+	position: absolute;
+}
+
 .sr-only {
 	position: absolute;
 	width: 1px;
