@@ -5,6 +5,14 @@ Features
 --------
 
 * Provide a command to show diffs between custom templates and the original files
+* Gallery pages and the lightbox no longer use inline scripts or
+  styles, so the base, bootstrap4 and bootblog4 themes work with a
+  Content Security Policy without ``'unsafe-inline'``. The photo
+  list is now a JSON data block (``#gallery-data``), read by the
+  new ``gallery-init.js``; the new ``lightbox.js`` starts the
+  lightbox. Themes with their own ``gallery.tmpl`` are not
+  affected. Users of the ``gallery_shortcode`` plugin should
+  update it to version 0.4 or newer.
 
 Bugfixes
 --------
@@ -20,6 +28,9 @@ Bugfixes
 * Replace deprecated XSLT with CSS for feed stylesheets (Issue #3910)
 * Fix ``nikola init --demo`` failing with a permission error when Nikola is
   installed read-only, for example in the Nix store (Issue #3606)
+* Escape ``<``, ``>`` and ``&`` in ``photo_array_json``, so a
+  photo title containing ``</script>`` no longer breaks the
+  gallery page
 
 Other
 -----
