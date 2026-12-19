@@ -10,11 +10,13 @@ settings.
 import datetime
 import email
 import itertools
+import json
 import os
 import time
 
 import feedparser
 import freezegun
+import lxml.html
 import pytest
 
 import nikola.plugins.command.init
@@ -155,6 +157,34 @@ def test_gallery_rss(build, output_dir):
     ):
         for key, value in expected.items():
             assert actual[key] == value, f'item [{index}][{key!r}] {actual}'
+
+
+def test_gallery_page_has_no_inline_script(build, output_dir):
+    # Given a build of the demo samplesite in 'output_dir'
+    # When we look at the "Demo" gallery page
+    page_path = os.path.join(output_dir, 'galleries', 'demo', 'index.html')
+    doc = lxml.html.parse(page_path).getroot()
+
+    # Then every script is either loaded from a file or is the JSON data block
+    inline = [
+        script for script in doc.iter('script')
+        if not script.get('src') and script.get('type') != 'application/json'
+    ]
+    assert inline == []
+    # and there is no inline <style> element
+    assert list(doc.iter('style')) == []
+    # and the data block holds the photos as JSON
+    data_block = doc.get_element_by_id('gallery-data')
+    photos = json.loads(data_block.text)
+    assert len(photos) > 0
+    assert {'url', 'url_thumb', 'title'} <= set(photos[0])
+    assert int(data_block.get('data-thumbnail-size')) > 0
+    # and the scripts that read it are loaded and exist
+    srcs = [script.get('src') for script in doc.iter('script')]
+    for name in ('gallery-init.js', 'lightbox.js'):
+        src = next(s for s in srcs if s and s.endswith(name))
+        script_path = os.path.join(os.path.dirname(page_path), src)
+        assert os.path.isfile(os.path.normpath(script_path))
 
 
 @pytest.fixture(scope="module")
