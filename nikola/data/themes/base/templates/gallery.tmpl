@@ -57,14 +57,6 @@
 <%block name="extra_head">
 ${parent.extra_head()}
 <link rel="alternate" type="application/rss+xml" title="RSS" href="rss.xml">
-<style type="text/css">
-    #gallery_container {
-        position: relative;
-    }
-    .image-block {
-        position: absolute;
-    }
-</style>
 %if len(translations) > 1:
     %for langname in translations.keys():
          %if langname != lang:
