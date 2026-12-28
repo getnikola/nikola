@@ -9,6 +9,7 @@ Features
 Bugfixes
 --------
 
+* Fix ``nikola auto`` failing to queue a rebuild after a file is deleted on Windows (Issue #3776)
 * Fix resizing 16-bit grayscale PNG images (Issue #3845)
 * Fix ``docs``, ``logo``, ``npm_assets``, ``scripts``, ``translations``
  being installed into ``site-packages`` (Issue #3852)

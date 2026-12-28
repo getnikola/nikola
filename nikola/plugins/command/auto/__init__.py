@@ -357,11 +357,13 @@ class CommandAuto(Command):
             event_path = event.dest_path
         else:
             event_path = event.src_path
+        is_hidden = False
         if sys.platform == 'win32':
-            # Windows hidden files support
-            is_hidden = os.stat(event_path).st_file_attributes & stat.FILE_ATTRIBUTE_HIDDEN
-        else:
-            is_hidden = False
+            try:
+                is_hidden = os.stat(event_path).st_file_attributes & stat.FILE_ATTRIBUTE_HIDDEN
+            except FileNotFoundError:
+                # A deleted file has no attributes, but its removal can require a rebuild.
+                pass
         has_hidden_component = any(p.startswith('.') for p in event_path.split(os.sep))
         if (is_hidden or has_hidden_component or
                 '__pycache__' in event_path or
